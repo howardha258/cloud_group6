@@ -1,0 +1,65 @@
+<html>
+
+<head>
+<style>
+
+body {
+background-color: #fcfaeb; 
+}
+
+.box{
+background-color: #d3d3d3;
+height:140px;
+width: 300px; 
+text-align: center;
+padding: 10px;
+border-radius: 8px;
+margin: 0 auto;
+}
+
+.errormsg{
+color:red;
+margin: 0 auto;
+}
+
+input[type="text"], input[type="password"] {
+margin-bottom: 10px;
+}
+
+.button{
+height: 20px; 
+width: 100px; 
+background-color: #69675f;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+
+	<p style="font-size: 24px;font-weight: bold;">Student Attendance</p>
+	<hr>
+<div style="margin-bottom: 20px;"></div>
+<div class="box">
+<hr>
+
+    <form action="/login" method="post">
+		Username: <input type="text" name="name"><br>
+		Password: <input type="password" name="password"><br>
+		<input type="submit" value="Login"class="button">
+	</form>
+
+	<div style="margin-bottom: 30px;"></div>
+	<div class="errormsg"style="color:red;">
+    	<%= errorMessage %> 
+	</div> 
+    
+    </div>
+</body>
+
+</html>
+
+
+

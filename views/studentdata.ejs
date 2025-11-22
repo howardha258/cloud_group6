@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Data</title>
+    <style>
+        body {
+            font: normal 16px Arial, sans-serif;
+            background-color: #b6f2be;
+        }
+        #form {
+            display: none;
+        }
+        .button {
+            background-color: Gray;
+            border: none;
+            color: White;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+        .ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333333;
+        }
+        .ul li {
+            float: left;
+        }
+        .ul li a { 
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .ul li a:hover {
+            background-color: #111111;
+        }
+    </style>
+    <script>
+        async function deleteStudent(username) {
+            const confirmed = confirm("Are you sure you want to delete this student? This action cannot be undone.");
+            if (confirmed) {
+                const response = await fetch(`/studentdata/${username}`, {
+                    method: 'DELETE',
+                });
+                if (response.ok) {
+                    window.location.href = '/'; 
+                } else {
+                    const data = await response.json();
+                    alert(data.message); 
+                }
+            }
+        }
+
+        async function updateCourseID(event) {
+            event.preventDefault(); 
+            document.getElementById('form').style.display = 'none';
+            
+            const username = '<%= student.username %>';
+            const courseID = document.getElementById('courseID').value;
+
+            const response = await fetch(`/studentdata/${username}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ courseID }) 
+            });
+
+            if (response.ok) {
+                window.location.reload(); 
+            } else {
+                const data = await response.json();
+                alert(data.message); 
+            }
+        }
+
+        function showForm() {
+            document.getElementById('form').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <ul class="ul">
+        <li><a href="/">Back</a></li>
+        <li><a href="#" onclick="deleteStudent('<%= student.username %>')">Delete Student</a></li>
+    </ul>
+    <h1>Student Data for <%= student.fullname %></h1>
+    
+    <p>Username: <%= student.username %></p>
+    <p>Full Name: <%= student.fullname %></p>
+    <p>Gender: <%= student.gender %></p>
+    <p>Current Course ID: <%= student.courseID %></p>
+    <button class="button" onclick="showForm()">Update Course ID</button>
+    
+    <form id="form" onsubmit="updateCourseID(event)">
+        <label for="courseID">New Course ID:</label>
+        <input type="text" id="courseID" name="courseID" required>
+        <button class="button" type="submit">Submit</button>
+    </form>
+
+    <h2>Attendance Information</h2>
+    <% if (student.attendanceRecorded) { %>
+        <p>Attendance Time: <%= new Date(student.attendanceTime).toLocaleString() %></p>
+    <% } else { %>
+        <p>No attendance recorded.</p>
+    <% } %>
+</body>
+</html>
+
+
+

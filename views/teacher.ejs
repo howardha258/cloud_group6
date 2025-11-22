@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body {
+            font: normal 16px Arial, sans-serif;
+            background-color: #b6f2be;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        tr {
+            background-color: White;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr:hover { background-color: #ddd; }
+        th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #04AA6D;
+            color: white;
+        }
+        .ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333333;
+        }
+        .ul li {
+            float: left;
+        }
+        .ul li a { 
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .ul li a:hover {
+            background-color: #111111;
+        }
+		.logout-link {
+    		color: #ff0000; 
+    		text-decoration: none;
+		}
+
+		.logout-link:hover {
+    		color: #cc0000;
+		}
+    </style>
+    <script>
+        async function resetAttendance() {
+            const confirmed = confirm("Are you sure you want to reset all attendance records? This action cannot be undone.");
+                if (confirmed) {
+                    const response = await fetch('/reset-attendance', {
+                        method: 'POST',
+                    });
+                    
+                    if (response.ok) {
+                        alert("All attendance records have been reset successfully!");
+                        window.location.reload(); 
+                    } else {
+                        const data = await response.json();
+                        alert(data.message); 
+                    }
+                }
+        }
+    </script>
+</head>
+<body>
+    <ul class="ul">
+        <li><a href="/logout" class="logout-link">Logout</a></li>
+        <li><a href="/search">Search for Students</a></li>
+        <li><a href="#" onclick="resetAttendance()">Reset Attendance Records</a></li>
+        <li><a href="/register">Register</a></li>
+    </ul>
+
+    <h1>Welcome, <%= name %>!</h1>
+    <h2>Student List</h2>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Full name</th>
+        </tr>
+        <% students.forEach(student => { %>
+            <tr>
+                <td>
+                    <a href="/studentdata/<%= student.username %>"><%= student.username %></a>
+                </td>
+                <td><%= student.fullname %></td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
+
+
+
+
+
+
+
+

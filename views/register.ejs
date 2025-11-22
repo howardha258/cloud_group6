@@ -1,0 +1,78 @@
+<html>
+<head>
+    <style>
+        body {
+            background-color: #c7f0cb; 
+        }
+        .box {
+            background-color: white;
+            display: block; 
+            text-align: center;
+            padding: 40px;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            border-radius: 8px;
+            width: fit-content; 
+            margin: 0px auto;
+        }
+        .errormsg {
+            color: red;
+            text-align: center;
+        }
+        input[type="text"], input[type="password"] {
+            margin-bottom: 10px;
+        }
+        .button {
+            height: 40px; 
+            width: 100px; 
+            background-color: #69675f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none; 
+            display: inline-block; 
+            line-height: 40px; 
+        }
+        .button:hover {
+            background-color: #54524d; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <p style="font-size: 24px; font-weight: bold;">Registration</p>
+    <hr>
+    <form action="/register" method="post">
+        Name: <input type="text" name="fname" required><br>
+        Username: <input type="text" name="name" required><br>
+        Password: <input type="password" name="password" required><br>
+        <hr>   
+        Gender: <br>
+        <input type="radio" id="male" name="gender" value="Male" required>
+        <label for="male">Male</label><br>
+        <input type="radio" id="female" name="gender" value="Female" required>
+        <label for="female">Female</label><br>
+        <hr>
+        Role: <br>
+        <input type="radio" id="student" name="role" value="Student" required>
+        <label for="student">Student</label><br>
+        <input type="radio" id="teacher" name="role" value="Teacher" required>
+        <label for="teacher">Teacher</label><br>
+        <hr>
+        <div style="margin-bottom: 15px;"></div>
+        <input type="submit" value="Register" class="button">
+        <a href="/" class="button" style="margin-left: 10px;">Back</a> 
+    </form>
+
+    <div class="errormsg">
+        <%= errorMessage %> 
+    </div>
+</div>
+
+</body>
+</html>
+
+
+

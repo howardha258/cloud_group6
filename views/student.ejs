@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font: normal 16px Arial, sans-serif;
+            background-color: #b6f2be;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        tr {
+            background-color: White;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr:hover { background-color: #ddd; }
+        th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #04AA6D;
+            color: white;
+        }
+        .ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333333;
+        }
+        .ul li {
+            float: left;
+        }
+        .ul li a { 
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .ul li a:hover {
+            background-color: #111111;
+        }
+    </style>
+    <script>
+        async function recordAttendance() {
+            const response = await fetch(`/attendance/${<%= studentData.username %>}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            const attendanceTimeElement = document.getElementById('attendanceTime');
+
+            if (response.ok) {
+                const attendanceTime = new Date().toLocaleString(); 
+                attendanceTimeElement.textContent = `Attendance recorded at: ${attendanceTime}`;
+                attendanceTimeElement.style.color = 'green'; 
+                document.getElementById('attendButton').disabled = true;
+            } else {
+                attendanceTimeElement.textContent = "Attendance has already been recorded or an error occurred.";
+                attendanceTimeElement.style.color = 'red'; 
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #b6f2be;
+        }
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin-top: 20px;      
+        }
+        th {
+            border: 1px solid #ccc;
+            text-align: left;    
+        }
+        td {
+            border: 1px solid #ccc;
+            text-align: left;
+            background-color: #e8e8e8;
+            padding: 8px;
+        }
+        .bold {
+            font-weight: bold;
+            background-color: #04AA6D;
+        }
+        .button {
+            height: fit-content; 
+            width: fit-content;  
+            background-color: #69675f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .welcome {
+            width: 700;  
+            background-color: #4999f5;
+            border-bottom-right-radius: 30px;
+        }
+        .logout-link {
+    		color: #ff0000; 
+    		text-decoration: none;
+		}
+
+		.logout-link:hover {
+    		color: #cc0000;
+		}
+    </style>
+</head>
+<body>
+	<ul class="ul">
+        <li><a href="/logout" class="logout-link">Logout</a></li>
+    </ul>
+    <h1>Welcome, <%= name %>!</h1>
+    
+    <h2>Your Details</h2>
+    <table>
+        <tr>
+            <td class="bold">Username:</td>
+            <td><%= studentData.username %></td>
+        </tr>
+        <tr>
+            <td class="bold">Full Name:</td>
+            <td><%= studentData.fullname %></td>
+        </tr>
+        <tr>
+            <td class="bold">Gender:</td>
+            <td><%= studentData.gender %></td>
+        </tr>
+        <tr>
+            <td class="bold">Course ID:</td>
+            <td><%= studentData.courseID %></td>
+        </tr>
+    </table>
+
+    <h2>Attendance</h2>
+    <button id="attendButton" onclick="recordAttendance()" class="button" <% if (studentData.attendanceRecorded) { %> disabled <% } %>>Attend</button>
+    
+    <p id="attendanceTime"></p>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

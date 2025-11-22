@@ -1,0 +1,101 @@
+<html>
+<head>
+    <style>
+    body{
+    	font: normal 16px Arial,sans-serif;
+    	background-color: #b6f2be;
+    }
+    #Header{
+    	display: none;
+    }
+    .button {
+    	background-color: Gray;
+    	border: none;
+    	color: White ;
+    	padding: 10px 20px;
+    	text-align: center;
+    	text-decoration: none;
+    	display: inline-block;
+    	font-size: 14px;
+    	margin: 4px 2px;
+    	cursor: pointer;
+    }
+    .ul{
+    	list-style-type: none;
+    	margin: 0;
+    	padding: 0;
+    	overflow: hidden;
+    	background-color: #333333;
+    	li{
+    		float: left;
+    	}
+    	li a { 
+    		display: block;
+    		color: white;
+    		text-align: center;
+    		padding: 14px 16px;
+    		text-decoration: none;
+    	}
+    	ul li a:hover{
+    		background-color: #111111;
+    	}
+    }
+    </style>
+    <title>Search Students</title>
+    <script>
+        async function searchStudents(event) {
+            event.preventDefault(); 
+            
+            const gender = document.getElementById('genderFilter').value; 
+            const courseID = document.getElementById('courseFilter').value;
+
+            const response = await fetch(`/search-student?gender=${encodeURIComponent(gender)}&courseID=${encodeURIComponent(courseID)}`);
+            const students = await response.json();
+
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '';
+
+            document.getElementById('Header').style.display = 'block';
+		
+            if (students.length > 0) {
+                students.forEach(student => {
+                    const link = document.createElement('a');
+                    link.href = `/studentdata/${student.username}`;
+                    link.innerText = `${student.fullname} (${student.username})`;
+                    const listItem = document.createElement('li');
+                    listItem.appendChild(link);
+                    resultsContainer.appendChild(listItem);
+                });
+            } else {
+                resultsContainer.innerHTML = '<li>No students found.</li>'; 
+            }
+        }
+    </script>
+</head>
+<body>
+    <ul class="ul">
+    	<li><a href="/">Back</a></li>
+    </ul>
+    <h1>Search for Students</h1>
+    <form onsubmit="searchStudents(event)">
+    	
+        <label for="genderFilter">Gender:</label>
+        <select id="genderFilter">
+            <option value="">All</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <label for="courseFilter">Course ID:</label>
+        <input type="text" id="courseFilter" />
+
+        <button class="button" type="submit">Search</button>
+    </form>
+    <h2 id="Header">Search results</h2>
+    <ul id="results"></ul>
+
+</body>
+</html>
+
+
+
